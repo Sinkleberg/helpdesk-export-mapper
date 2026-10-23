@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helpdesk Export Mapper: Convert Zendesk Exports to Freshdesk or Intercom Import CSV</title>
+<meta name="description" content="Re-map a Zendesk export to Freshdesk, Intercom or Help Scout style import format, values included, without spreadsheet surgery.">
+<meta name="keywords" content="convert Zendesk export to Freshdesk import, helpdesk migration CSV mapping, ticket export column converter, migrate tickets CSV format">
+<meta name="author" content="Amir Hussain">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aamirtechs.github.io/helpdesk-export-mapper/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Helpdesk Export Mapper: Convert Zendesk Exports to Freshdesk or Intercom Import CSV">
+<meta property="og:description" content="Re-map a Zendesk export to Freshdesk, Intercom or Help Scout style import format, values included, without spreadsheet surgery.">
+<meta property="og:url" content="https://aamirtechs.github.io/helpdesk-export-mapper/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Helpdesk Export Mapper">
+<meta name="twitter:description" content="Re-map a Zendesk export to Freshdesk, Intercom or Help Scout style import format, values included, without spreadsheet surgery.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Helpdesk Export Mapper", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Amir Hussain", "url": "https://aamirtechs.com"}, "url": "https://aamirtechs.github.io/helpdesk-export-mapper/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#0b1f3a;--navy2:#122c50;--gold:#d4a72c;--ink:#16233a;--muted:#5a6a84;--line:#e3e9f2;--bg:#f6f8fb;--card:#ffffff}*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 20px 34px;text-align:center}header h1{font-family:Sora,sans-serif;font-size:2.2rem;margin:0 0 10px}header h1 span{color:var(--gold)}header p{max-width:720px;margin:0 auto 16px;opacity:.92}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.stats span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:.85rem}main{max-width:1020px;margin:0 auto;padding:24px 16px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(11,31,58,.06)}label{font-weight:700;display:block;margin:14px 0 6px}input[type=text],input[type=number],input[type=file],input[type=color],select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.btn-run{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:12px 22px;cursor:pointer;font:inherit;font-weight:800;margin-top:16px}.btn-sec{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font:inherit;margin:8px 6px 0 0}.privacy{color:var(--muted);font-size:.9rem;margin-top:10px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.bubble{max-width:78%;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:8px 0;background:#fff}.bubble.right{margin-left:auto;background:#eef4ff}.bubble .who{font-size:.78rem;color:var(--muted);font-weight:700}section.features{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:20px}footer{background:var(--navy);color:#dbe4f0;text-align:center;padding:26px 16px;font-size:.92rem}footer a{color:var(--gold)}.msg{margin-top:12px;white-space:pre-wrap;font-weight:700}pre.out{white-space:pre-wrap;word-break:break-word;background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.88rem}.pass{color:#137333;font-weight:700}.warn{color:#9a6b00;font-weight:700}.fail{color:#b3261e;font-weight:700}.swatch{display:inline-block;width:20px;height:20px;border:1px solid var(--line);border-radius:5px;vertical-align:middle;margin-right:6px}.socialcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fff}.socialcard img{max-width:100%;border-radius:8px;margin-top:8px}</style>
+</head>
+<body>
+<header>
+<h1>Helpdesk Export <span>Mapper</span></h1>
+<p>Re-map a Zendesk export's columns to Freshdesk or Intercom import format, values included, without spreadsheet surgery.</p>
+<div class="stats"><span>Free</span><span>100% in your browser</span><span>No sign-up</span></div>
+</header>
+<main>
+<div class="card">
+<label for="file">Helpdesk export CSV file</label>
+<input type="file" id="file" accept=".csv,text/csv">
+<label for="paste">Or paste CSV</label>
+<textarea id="paste" rows="6" placeholder="Ticket ID,Subject,Status,Priority,Requester Email,Created At,Tags"></textarea>
+<button class="btn-sec" id="sample">Load sample Zendesk export</button>
+<div class="cols">
+<div><label for="preset">Preset map</label><select id="preset"><option value="zendesk-to-freshdesk">Zendesk to Freshdesk</option><option value="zendesk-to-intercom">Zendesk to Intercom</option><option value="freshdesk-to-zendesk">Freshdesk to Zendesk</option></select></div>
+<div><label for="dateFmt">Output date format</label><select id="dateFmt"><option value="YYYY-MM-DD">YYYY-MM-DD</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="ISO">ISO timestamp</option></select></div>
+<div><label for="tagSep">Tag separator in output</label><select id="tagSep"><option value=";">Semicolon ;</option><option value=",">Comma ,</option><option value="|">Pipe |</option></select></div>
+</div>
+<p class="privacy">Runs 100% in your browser. Your files never leave this device.</p>
+<button class="btn-run" id="run">Map and validate</button>
+<button class="btn-sec" id="expCsv" disabled>Export mapped CSV</button>
+<button class="btn-sec" id="expMap" disabled>Export mapping JSON</button>
+<div class="msg" id="msg" role="status"></div>
+<div id="results"></div>
+</div>
+<section class="features">
+<h2>How it works</h2>
+<ul>
+<li>Pick a preset map: Zendesk to Freshdesk, Zendesk to Intercom, or Freshdesk to Zendesk.</li>
+<li>Values are transformed too: status and priority vocabularies are translated, dates are reformatted from any common export format, and tags are re-joined with your separator.</li>
+<li>Preview the first rows in the target format before you export anything.</li>
+<li>A row validation report flags missing required fields, bad emails and bad dates before the target platform rejects the file.</li>
+<li>Export the import-ready CSV plus a mapping JSON you can reuse on the next migration.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>Built by Amir Hussain, operations manager and founder of <a href="https://aamirtechs.com" target="_blank" rel="noopener">AamirTechs: operations, customer support and e-commerce services</a>.</p>
+<p><a href="https://github.com/aamirtechs" target="_blank" rel="noopener">More open source tools on GitHub</a></p>
+</footer>
+<script src="src/logic.js"></script>
+<script>
+const $=(id)=>document.getElementById(id);let mapped=[],errors=[];
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+$("file").addEventListener("change",async(e)=>{if(e.target.files[0])$("paste").value=await e.target.files[0].text();});
+$("sample").addEventListener("click",()=>{$("paste").value="Ticket ID,Subject,Description,Status,Priority,Requester Email,Requester Name,Assignee Email,Tags,Created At,Updated At\n42,Cannot log in,Help please,solved,normal,user@example.com,Ana Example,agent@example.com,\"login, urgent\",01/05/2026,2026-01-06\n43,Billing question,Refund please,open,high,bad-email,Ana Example,agent@example.com,billing,2026-01-07,2026-01-07";});
+$("run").addEventListener("click",()=>{
+ const rows=HelpdeskExportMapper.parseCSVText($("paste").value);
+ if(!rows.length){$("msg").textContent="Paste or load a CSV first.";return;}
+ const preset=$("preset").value;const opts={dateFormat:$("dateFmt").value,tagSeparator:$("tagSep").value};
+ mapped=HelpdeskExportMapper.mapRows(rows,preset,opts);errors=HelpdeskExportMapper.validateRows(mapped,preset);
+ const cols=Object.keys(mapped[0]).filter(k=>k!=="_row");
+ let h="<h3>Preview (first 10 of "+mapped.length+" rows)</h3><table><tr>"+cols.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>"+mapped.slice(0,10).map(r=>"<tr>"+cols.map(c=>"<td>"+esc(r[c])+"</td>").join("")+"</tr>").join("")+"</table>";
+ h+="<h3>Validation: "+errors.length+" issue(s)</h3>"+(errors.length?"<table><tr><th>Row</th><th>Field</th><th>Issue</th></tr>"+errors.slice(0,50).map(e=>"<tr><td>"+e.row+"</td><td>"+esc(e.field)+"</td><td>"+esc(e.message)+"</td></tr>").join("")+"</table>":"<p>No missing required fields, bad emails or bad dates found.</p>");
+ $("results").innerHTML=h;$("expCsv").disabled=false;$("expMap").disabled=false;
+ $("msg").textContent="Mapped "+mapped.length+" rows with the "+HelpdeskExportMapper.PRESET_MAPS[preset].label+" preset. "+errors.length+" validation issue(s).";
+});
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/csv"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$("expCsv").addEventListener("click",()=>{const cols=Object.keys(mapped[0]).filter(k=>k!=="_row");dl("mapped-tickets.csv",HelpdeskExportMapper.toCSV(mapped,cols));});
+$("expMap").addEventListener("click",()=>dl("mapping.json",HelpdeskExportMapper.exportMappingJSON($("preset").value,{dateFormat:$("dateFmt").value,tagSeparator:$("tagSep").value}),"application/json"));
+</script>
+</body>
+</html>
