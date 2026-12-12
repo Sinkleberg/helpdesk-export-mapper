@@ -23,7 +23,7 @@ function parseCSVText(text) {
 }
 
 function toCSV(rows, cols) {
-  const esc = (v) => { const t = String(v == null ? "" : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const esc = (v) => { const t = String(v == null ? "" : v); return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
   const useCols = cols && cols.length ? cols : (rows.length ? Object.keys(rows[0]).filter((k) => k !== "_row") : []);
   return [useCols.join(",")].concat(rows.map((r) => useCols.map((c) => esc(r[c])).join(","))).join("\n") + "\n";
 }

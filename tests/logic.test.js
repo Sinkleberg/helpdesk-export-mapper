@@ -76,3 +76,17 @@ test("CSV parse and serialise round trip", () => {
   const csv = L.toCSV([{ Subject: "A,B", Status: "Open" }], ["Subject", "Status"]);
   assert.match(csv, /"A,B"/);
 });
+
+test("validation findings preserve row, field and message when written to CSV", () => {
+  const badDate = 'not a "date",\nplease check';
+  const errors = L.validateRows([
+    { _row: 3, Subject: "", "Requester Email": "operator@example.test", "Created At": badDate },
+    { _row: 5, Subject: "Example", "Requester Email": "bad\remail" },
+  ], "zendesk-to-freshdesk");
+
+  assert.equal(L.toCSV(errors, ["row", "field", "message"]),
+    'row,field,message\n' +
+    '3,Subject,Missing required field: Subject\n' +
+    '3,Created At,"Bad date: not a ""date"",\nplease check"\n' +
+    '5,Requester Email,"Bad email: bad\remail"\n');
+});
