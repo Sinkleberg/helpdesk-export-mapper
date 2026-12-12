@@ -72,7 +72,12 @@ $("file").addEventListener("change",async(e)=>{if(e.target.files[0])$("paste").v
 $("sample").addEventListener("click",()=>{$("paste").value="Ticket ID,Subject,Description,Status,Priority,Requester Email,Requester Name,Assignee Email,Tags,Created At,Updated At\n42,Cannot log in,Help please,solved,normal,user@example.com,Ana Example,agent@example.com,\"login, urgent\",01/05/2026,2026-01-06\n43,Billing question,Refund please,open,high,bad-email,Ana Example,agent@example.com,billing,2026-01-07,2026-01-07";});
 $("run").addEventListener("click",()=>{
  const rows=HelpdeskExportMapper.parseCSVText($("paste").value);
- if(!rows.length){$("msg").textContent="Paste or load a CSV first.";return;}
+ if (!rows.length) {
+  errors = [];
+  $("expErrors").disabled = true;
+  $("msg").textContent = "Paste or load a CSV first.";
+  return;
+ }
  const preset=$("preset").value;const opts={dateFormat:$("dateFmt").value,tagSeparator:$("tagSep").value};
  mapped=HelpdeskExportMapper.mapRows(rows,preset,opts);errors=HelpdeskExportMapper.validateRows(mapped,preset);
  const cols=Object.keys(mapped[0]).filter(k=>k!=="_row");
